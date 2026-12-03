@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTempo 문의</title>
+<style>
+:root { color-scheme: light dark; --bg: #ffffff; --text: #1d1d1f; --sub: #555; --line: #e5e5e5; --accent: #4a7a00; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0a0b0b; --text: #f0f0f0; --sub: #a0a0a0; --line: #222; --accent: #c9f24d; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+nav { font-size: 14px; margin-bottom: 24px; }
+nav a { margin-right: 16px; }
+a { color: var(--accent); }
+h1 { font-size: 26px; margin: 0 0 8px; }
+h2 { font-size: 19px; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+h3 { font-size: 16px; margin: 20px 0 4px; }
+p, li { color: var(--sub); }
+strong { color: var(--text); }
+ul { padding-left: 20px; }
+:root { --field: #f5f5f7; }
+@media (prefers-color-scheme: dark) { :root { --field: #17191a; } }
+form label { display: block; margin: 18px 0 0; color: var(--text); font-weight: 600; font-size: 15px; }
+select, textarea, input.text { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px 12px; font: inherit; color: var(--text); background: var(--field); border: 1px solid var(--line); border-radius: 10px; }
+textarea { resize: vertical; min-height: 160px; }
+.count { text-align: right; font-size: 13px; margin: 4px 0 0; }
+.hint { font-size: 14px; margin: 6px 0 0; }
+label.agree { display: flex; gap: 10px; align-items: center; }
+label.agree input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+button { margin-top: 22px; width: 100%; padding: 13px; font: inherit; font-weight: 700; border: 0; border-radius: 12px; background: var(--accent); color: var(--bg); cursor: pointer; }
+button:disabled { opacity: .35; cursor: default; }
+#status { min-height: 1.7em; margin-top: 14px; color: var(--text); }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">GTempo</a><a href="../support/">지원</a><a href="../contact/">문의</a><a href="../privacy/">개인정보처리방침</a></nav>
+<h1>GTempo 문의</h1>
+<p>궁금한 점이나 불편한 점을 적어 보내 주세요. 앱에서는 <strong>설정 → 문의하기</strong>에서도 보낼 수 있습니다.</p>
+<form id="contact" novalidate>
+  <label>문의 유형
+    <select name="category">
+      <option>오류 신고</option>
+      <option>기능 제안</option>
+      <option>사용 방법</option>
+      <option>기타</option>
+    </select>
+  </label>
+  <label>내용
+    <textarea name="message" maxlength="2000" placeholder="어떤 점이 궁금하거나 불편하셨나요?"></textarea>
+  </label>
+  <p class="count"><span id="count">0</span> / 2,000자</p>
+  <label>답장 받을 이메일 (선택)
+    <input class="text" name="replyEmail" type="email" maxlength="254" autocomplete="email">
+  </label>
+  <p class="hint" id="emailHint">비워 두면 답장을 드릴 수 없습니다.</p>
+  <label>사용 기기·앱 버전 (선택)
+    <input class="text" name="device" maxlength="100" placeholder="예: iPhone 15, 1.0.0 (앱 설정 맨 아래)">
+  </label>
+  <div class="hp" aria-hidden="true"><label>웹사이트 <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <label class="agree"><input type="checkbox" name="agreed"> 개인정보 수집·이용에 동의합니다</label>
+  <p class="hint">문의 유형·내용, 답장 받을 이메일, 적어 주신 기기·앱 버전을 문의 확인과 답변에만 쓰고, 받은 날부터 1년이 지나면 지웁니다 (<a href="../privacy/">개인정보처리방침</a>). 동의하지 않으면 이메일 <a href="mailto:geumbeong0628@gmail.com">geumbeong0628@gmail.com</a>로 문의할 수 있습니다.</p>
+  <button type="submit" disabled>보내기</button>
+  <p id="status" role="status"></p>
+</form>
+<script>
+(() => {
+  const endpoint = "https://script.google.com/macros/s/AKfycbxGHiwhR4ROhdjJ53SFm8St0XQbjR3YOL62mRQxNHJz5PG6oCI3fFivn9dqzd0N--6L6w/exec";
+  const failText = "보내지 못했습니다. 이메일(geumbeong0628@gmail.com)로 보내 주세요.";
+  const form = document.getElementById("contact");
+  const button = form.querySelector("button");
+  const status = document.getElementById("status");
+  const emailOK = (v) => v === "" || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+  let sending = false;
+  const update = () => {
+    const message = form.message.value.trim(), email = form.replyEmail.value.trim();
+    document.getElementById("count").textContent = message.length.toLocaleString("ko-KR");
+    const hint = document.getElementById("emailHint");
+    hint.textContent = emailOK(email) ? "비워 두면 답장을 드릴 수 없습니다." : "이메일 형식을 확인해 주세요.";
+    hint.style.color = emailOK(email) ? "" : "#e5484d";
+    button.disabled = sending || !(message && form.agreed.checked && emailOK(email));
+  };
+  form.addEventListener("input", update);
+  form.addEventListener("change", update);
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const email = form.replyEmail.value.trim();
+    const body = JSON.stringify({
+      category: form.category.value, message: form.message.value.trim(), replyEmail: email,
+      appVersion: "", device: form.device.value.trim(), os: "", source: "web", website: form.website.value,
+    });
+    sending = true;
+    update();
+    status.textContent = "보내는 중…";
+    try {
+      // text/plain이면 브라우저가 사전 확인(preflight) 없이 보낸다. Apps Script는 결과 주소로 이동시켜 JSON을 준다
+      const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body });
+      const reply = await response.json();
+      if (reply.ok) {
+        form.reset();
+        status.textContent = email ? "보냈습니다. 답장은 " + email + "(으)로 드리겠습니다." : "보냈습니다. 보내 주셔서 고맙습니다.";
+      } else if (reply.error === "busy") {
+        status.textContent = "지금은 문의를 받을 수 없습니다. 잠시 뒤에 다시 보내 주세요.";
+      } else if (reply.error === "invalid") {
+        status.textContent = "내용이나 이메일을 확인해 주세요.";
+      } else {
+        status.textContent = failText;
+      }
+    } catch (error) {
+      status.textContent = failText;
+    }
+    sending = false;
+    update();
+  });
+  update();
+})();
+</script>
+</main>
+</body>
+</html>
