@@ -23,43 +23,117 @@ ul { padding-left: 20px; }
 </head>
 <body>
 <main>
-<nav><a href="../">GTempo</a><a href="../support/">Support</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy Policy</a><a href="/gtempo/android-privacy/" lang="ko">한국어</a></nav>
+<nav><a href="../">GTempo</a><a href="../support/">Support</a><a href="../contact/">Contact</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy Policy</a><a href="/gtempo/android-privacy/" lang="ko">한국어</a></nav>
 <h1>GTempo (Android) Privacy Policy</h1>
 <p>Last updated: December 5, 2026</p>
 <p>This is an English translation of the Korean privacy policy. If the two differ, the Korean version applies.</p>
-<p>GTempo (the &quot;app&quot;) is a metronome app for practicing songs by writing down the BPM, time signature, and bar count of each section. GTempo for Android has no sign-up, login, ads, in-app purchases, in-app contact form, or analytics tools, and it does not even request internet permission. The app does not collect personal information or send any data off your device. This policy explains what the app stores on your device, how it uses device permissions and speech synthesis, and how direct email inquiries are handled.</p>
-<h2>1. Personal information collected or transmitted</h2>
+<p>GTempo (the &quot;app&quot;) is a metronome app for practicing songs by writing down the BPM, time signature, and bar count of each section. GTempo for Android has no sign-up or login, no paid plans or in-app purchases, and no analytics tools (such as Firebase Analytics). Starting with version 1.1.0, when you use the <strong>Library</strong> feature, Google Firebase Anonymous Authentication assigns a random user ID per device, uploaded songs and practice routines along with reactions and reports are stored on the server, and rewarded ads are shown. This policy explains what the app stores on your device, what is processed for the Library, ads, and direct inquiries, what device permissions are used, how long data is kept, and how to delete it.</p>
+<h2>1. Information stored on your device</h2>
 <ul>
-  <li>The app does not collect personal information and does not transmit any data to the developer or any third-party servers.</li>
-  <li>The app contains no ad SDKs, analytics or crash-reporting SDKs, in-app purchases, or in-app inquiry submission features.</li>
-</ul>
-<h2>2. Information stored on your device</h2>
-<ul>
-  <li>Songs you create (title, artist, BPM, time signature, bar count, accents of each section, count-in, notes) and app settings (click sound, voice count, etc.) are stored <strong>only in this device's private app storage</strong>.</li>
+  <li>Songs and practice routines you create (title, artist, BPM, time signature, bar count, accents of each section, count-in, start section, notes, and local copies downloaded from the Library) and app settings (click sound, voice count, etc.) are stored <strong>only in this device's private app storage</strong>.</li>
+  <li>The following Library-related data is also stored <strong>only on this device</strong> and is not sent to our server: your list of hidden (blocked) uploaders, whether you accepted the Library Terms of Use, and a local list of item IDs you favorited (used to load your favorites).</li>
+  <li>Voice counts (&quot;One, Two, Three, Four&quot; or &quot;하나, 둘, 셋, 넷&quot;) and section name cues are synthesized on the device using Android's built-in TextToSpeech (TTS) feature. Please note that the speech engine configured on your device may be a third-party app (such as Google), and that engine's processing follows its provider's privacy policy.</li>
   <li>This information may be included in Android Auto Backup; device backups and restores follow the policies of Google and your device manufacturer.</li>
-  <li>Voice counts (&quot;One, Two, Three, Four&quot; or &quot;하나, 둘, 셋, 넷&quot;) are synthesized on the device using Android's built-in TextToSpeech (TTS) feature. Please note that the speech engine configured on your device may be a third-party app (such as Google), and that engine's processing follows its provider's privacy policy.</li>
 </ul>
-<h2>3. Permissions used by the app</h2>
+<h2>2. Library (information stored on the server)</h2>
+<p>When you open the Library tab or upload a song or practice routine to the Library, Google Firebase Anonymous Authentication generates a random anonymous user ID for the device. No sign-up details such as an email address, name, phone number, or password are collected. Library data is stored in Google Firebase (Cloud Firestore, Seoul region, South Korea).</p>
+<p><strong>What is stored</strong></p>
 <ul>
-  <li><strong>Notifications (POST_NOTIFICATIONS) and media playback foreground service</strong>: Used solely to display a playback notification so the metronome keeps playing while the screen is off or in the background. It is never used for marketing or push notifications.</li>
-  <li>The app does not request internet access permission.</li>
+  <li>Uploaded songs and practice routines (public): type (song or practice routine), title, artist, per-section tempo structure (section name, BPM, time signature, bar count, accents, count-in, start section, cue setting), notes, search keywords, uploader's anonymous user ID, upload timestamp, platform (iOS/Android), like/favorite/report counts, and hidden status</li>
+  <li>Daily upload quota record: per anonymous user ID, the date (Korea Standard Time), number of uploads that day (up to 4 per day), and the ID of the last uploaded item</li>
+  <li>Like, favorite, and report records: per anonymous user ID, the timestamp; for reports, the reason (inappropriate, spam, copyright, or other) and, for copyright reports, the detail (lyrics, sheet music/tab, audio, or other)</li>
 </ul>
-<h2>4. Retention and deletion</h2>
+<p><strong>What is public</strong></p>
 <ul>
-  <li>Songs and settings on your device are deleted when you delete them in the app or uninstall the app.</li>
-  <li>The app has no contact form, but if you choose to email us directly at the address below, we use your message only to review and reply, and delete it one year after receipt (or sooner if you ask).</li>
+  <li>The contents of uploaded songs and practice routines and the uploader's anonymous user ID are visible to other Library users (unless automatically hidden after reports from 4 different users).</li>
+  <li>Daily upload quota records and individual like, favorite, and report records are not visible to other users.</li>
 </ul>
-<h2>5. Your rights</h2>
+<p><strong>Purpose</strong></p>
 <ul>
-  <li>You can edit or delete songs in the app at any time, and uninstalling the app deletes all app data on the device.</li>
-  <li>If you have emailed us directly, you can ask to see, correct, delete, or stop the processing of your message using the contact below.</li>
+  <li>Sharing and searching songs and practice routines, enforcing the daily upload limit (4 per day), counting likes and favorites, and handling reports of inappropriate content or copyright infringement including automatic hiding at 4 reports</li>
+</ul>
+<p><strong>Retention</strong></p>
+<ul>
+  <li>Uploaded songs and practice routines are kept until you delete them in the app or until they are removed for violating the terms or upon a deletion request.</li>
+  <li>Daily upload quota records are overwritten in place with the new date and count when you upload on a later day.</li>
+  <li>Like and favorite records are kept until you remove them. Report records are kept to prevent duplicate reports and for moderation review.</li>
+</ul>
+<h2>3. Contact Us</h2>
+<p>GTempo for Android does not include an in-app contact form. You can email us directly via <strong>Settings → Contact Us</strong> or use our web contact form (geumbeong.github.io/gtempo/en/contact/).</p>
+<ul>
+  <li>What we receive: your email message and sender address (or, from the web contact form, the topic, message, and any optional reply email, device, and app version you enter)</li>
+  <li>Purpose: reviewing and answering your message, investigating problems, and handling Library item deletion requests</li>
+  <li>Retention: one year from the day we receive it, or sooner if you ask</li>
+  <li>Songs and app settings on your device are not included in messages.</li>
+</ul>
+<h2>4. Ads</h2>
+<p>Right before you upload to or download from the Library, the app shows a Google AdMob <strong>rewarded ad</strong>. There are no interstitial ads after saving or editing a song, and ads never appear while the metronome is playing. If an ad fails to load, the upload or download proceeds without an ad.</p>
+<p>The ad feature turns on when you open the Library tab or start uploading to the Library, and while ads are loaded and shown, Google may collect and process the following:</p>
+<ul>
+  <li>Device information: device model, Android version, and non-advertising identifiers such as an App Set ID scoped to apps from the same developer</li>
+  <li>Approximate location: estimated from your IP address</li>
+  <li>Ad interaction: whether an ad was shown, watched to completion, or tapped</li>
+  <li>Diagnostics: errors and performance of the ad feature</li>
+</ul>
+<p>This information is used to show ads, verify rewards, measure ad performance, and prevent click fraud. The app <strong>requests only non-personalized ads</strong> (`npa=1`) and <strong>removes the Android Advertising ID (`AD_ID`) and Privacy Sandbox permissions</strong> from the app manifest so the advertising ID is neither collected nor used.</p>
+<p>For how Google handles data, see the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</p>
+<h2>5. Permissions used by the app</h2>
+<ul>
+  <li><strong>Internet access (INTERNET)</strong>: Used for the Library (browsing, uploading, downloading, and reporting songs/routines) and displaying rewarded ads.</li>
+  <li><strong>Notifications (POST_NOTIFICATIONS) and media playback foreground service (FOREGROUND_SERVICE_MEDIA_PLAYBACK)</strong>: Used solely to display a playback notification so the metronome keeps playing while the screen is off or in the background. It is never used for marketing or push notifications.</li>
+  <li><strong>Wake lock (WAKE_LOCK)</strong>: Used to keep audio playback uninterrupted while the metronome is running.</li>
+</ul>
+<h2>6. Third-party services and international data transfers</h2>
+<p>The information in sections 2 (Library), 3 (Contact Us), and 4 (Ads) is processed through external services provided by Google LLC and may be sent outside Korea as follows.</p>
+<p><strong>Library (Google Firebase)</strong></p>
+<ul>
+  <li>Recipient: Google LLC (contact details are in the Google Privacy Policy)</li>
+  <li>Country: Cloud Firestore data is stored in South Korea (Seoul region); Firebase Anonymous Authentication may transmit data to the United States and other countries where Google runs servers</li>
+  <li>Items: anonymous user ID and the Library data listed in section 2</li>
+  <li>When and how: sent over an encrypted internet connection (HTTPS/TLS) when you open the Library, upload items, or react/report</li>
+  <li>Purpose: anonymous authentication, storing and serving Library items, enforcing daily upload limits, and processing reports</li>
+  <li>Retention: same as the retention periods in section 2</li>
+  <li>How to refuse: nothing is sent unless you open the Library tab or start uploading. The metronome and My Songs continue to work normally.</li>
+</ul>
+<p><strong>Contact Us (Email / Web Contact Form)</strong></p>
+<ul>
+  <li>Recipient: Google LLC (Gmail; and Google Apps Script / Google Sheets when using the web contact form)</li>
+  <li>Country: the United States and other countries where Google runs servers</li>
+  <li>Items: the information listed in section 3</li>
+  <li>When and how: sent over an encrypted internet connection (HTTPS) when you send a message</li>
+  <li>Purpose: receiving, keeping, and answering messages</li>
+  <li>Retention: one year from the day we receive it</li>
+  <li>How to refuse: nothing is sent unless you send a message. The rest of the app works as usual.</li>
+</ul>
+<p><strong>Ads (Google AdMob)</strong></p>
+<ul>
+  <li>Recipient: Google LLC (contact details are in the Google Privacy Policy)</li>
+  <li>Country: the United States and other countries where Google runs servers</li>
+  <li>Items: the ad-related data listed in section 4</li>
+  <li>When and how: sent over an encrypted internet connection (HTTPS/TLS) when the app loads and shows ads</li>
+  <li>Purpose: showing rewarded ads, measuring ad performance, and preventing click fraud</li>
+  <li>Retention: according to Google's policies</li>
+  <li>How to refuse: the app does not turn on the ad feature until you open the Library tab or start uploading to the Library. To refuse, you can avoid using the Library or stop using the app.</li>
+</ul>
+<h2>7. Retention and deletion</h2>
+<ul>
+  <li><strong>Data on your device</strong>: My Songs, settings, hidden uploader list, terms acceptance, and your local favorite ID list are deleted when you delete them in the app or uninstall the app.</li>
+  <li><strong>Items uploaded to the Library</strong>: you can delete your own uploads at any time from <strong>Library → My Uploads</strong> or via <strong>Remove from Library</strong> in the item detail menu. Please note that deleting an item from the Library does not remove local copies already downloaded by other users.</li>
+  <li><strong>Before uninstalling the app</strong>: because the app uses anonymous authentication without a user account, there is no &quot;Delete Account&quot; button. <strong>Uninstalling the app removes the anonymous user ID on your device, but items you already uploaded to the Library remain on the server.</strong> If you want your uploaded items removed, delete them from <strong>My Uploads</strong> before uninstalling the app, or request deletion through our web contact form (geumbeong.github.io/gtempo/en/contact/) or the email below with the item title and approximate upload date.</li>
+  <li><strong>Contact messages</strong>: deleted one year after receipt, or sooner if you ask.</li>
+</ul>
+<h2>8. Your rights</h2>
+<ul>
+  <li>You can edit or delete local songs in the app at any time, and delete your uploaded items from <strong>My Uploads</strong>.</li>
+  <li>You can ask to delete Library items remaining on the server, or to see, correct, delete, or stop the processing of messages you sent, through our web contact form or the email below.</li>
+  <li>For information Google handled in connection with ads, you can make requests to Google.</li>
   <li>Please send questions about this policy to the contact below.</li>
 </ul>
-<h2>6. Children's privacy</h2>
-<p>The app does not ask for your age and collects no personal information. If you are under 14, please get the consent of a parent or legal guardian before emailing us.</p>
-<h2>7. Security</h2>
-<p>App data is stored only in the internal storage space Android keeps separate for each app, and the app does not hold internet permission so data cannot be transmitted externally.</p>
-<h2>8. Privacy officer and contact</h2>
+<h2>9. Children's privacy</h2>
+<p>The app does not ask for your age and does not collect account registration or real-name details. If you are under 14, please get the consent of a parent or legal guardian before uploading to the Library or contacting us.</p>
+<h2>10. Security</h2>
+<p>Data on your device is stored only in the internal storage space Android keeps separate for each app. All Library and ad network traffic uses encrypted connections (HTTPS/TLS). Firestore Security Rules require anonymous authentication, prevent others from editing or deleting your uploads, and enforce the daily 4-upload limit on the server. Contact messages are kept only in a Google account accessible solely by the developer.</p>
+<h2>11. Privacy officer and contact</h2>
 <ul>
   <li>Privacy officer: 이동현</li>
   <li>Email: <a href="mailto:geumbeong0628@gmail.com">geumbeong0628@gmail.com</a></li>
@@ -69,7 +143,7 @@ ul { padding-left: 20px; }
   <li>Korea Internet &amp; Security Agency (KISA) Privacy Report Center: privacy.kisa.or.kr / 118 (in Korea)</li>
   <li>Personal Information Dispute Mediation Committee: www.kopico.go.kr / 1833-6972</li>
 </ul>
-<h2>9. Changes to this policy</h2>
+<h2>12. Changes to this policy</h2>
 <p>If this policy changes, we will let you know through an app update and this page.</p>
 </main>
 </body>
