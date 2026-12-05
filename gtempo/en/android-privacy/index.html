@@ -32,14 +32,14 @@ ul { padding-left: 20px; }
 <ul>
   <li>Songs and practice routines you create (title, artist, BPM, time signature, bar count, accents of each section, count-in, start section, notes, and local copies downloaded from the Library) and app settings (click sound, voice count, etc.) are stored <strong>only in this device's private app storage</strong>.</li>
   <li>The following Library-related data is also stored <strong>only on this device</strong> and is not sent to our server: your list of hidden (blocked) uploaders, whether you accepted the Library Terms of Use, and a local list of item IDs you favorited (used to load your favorites).</li>
-  <li>Voice counts (&quot;One, Two, Three, Four&quot; or &quot;하나, 둘, 셋, 넷&quot;) and section name cues are synthesized on the device using Android's built-in TextToSpeech (TTS) feature. Please note that the speech engine configured on your device may be a third-party app (such as Google), and that engine's processing follows its provider's privacy policy.</li>
+  <li>Voice counts (&quot;One, Two, Three, Four&quot; or &quot;하나, 둘, 셋, 넷&quot;) are synthesized on the device using Android's built-in TextToSpeech (TTS) feature. Please note that the speech engine configured on your device may be a third-party app (such as Google), and that engine's processing follows its provider's privacy policy.</li>
   <li>This information may be included in Android Auto Backup; device backups and restores follow the policies of Google and your device manufacturer.</li>
 </ul>
 <h2>2. Library (information stored on the server)</h2>
 <p>When you open the Library tab or upload a song or practice routine to the Library, Google Firebase Anonymous Authentication generates a random anonymous user ID for the device. No sign-up details such as an email address, name, phone number, or password are collected. Library data is stored in Google Firebase (Cloud Firestore, Seoul region, South Korea).</p>
 <p><strong>What is stored</strong></p>
 <ul>
-  <li>Uploaded songs and practice routines (public): type (song or practice routine), title, artist, per-section tempo structure (section name, BPM, time signature, bar count, accents, count-in, start section, cue setting), notes, search keywords, uploader's anonymous user ID, upload timestamp, platform (iOS/Android), like/favorite/report counts, and hidden status</li>
+  <li>Uploaded songs and practice routines (public): type (song or practice routine), title, artist (or creator for practice routines), per-section tempo structure (section name, BPM, time signature, bar count, accents, count-in, start section, cue setting), notes, search keywords, uploader's anonymous user ID, upload timestamp, platform (iOS/Android), like/favorite/report counts, and hidden status</li>
   <li>Daily upload quota record: per anonymous user ID, the date (Korea Standard Time), number of uploads that day (up to 4 per day), and the ID of the last uploaded item</li>
   <li>Like, favorite, and report records: per anonymous user ID, the timestamp; for reports, the reason (inappropriate, spam, copyright, or other) and, for copyright reports, the detail (lyrics, sheet music/tab, audio, or other)</li>
 </ul>
@@ -75,7 +75,7 @@ ul { padding-left: 20px; }
   <li>Ad interaction: whether an ad was shown, watched to completion, or tapped</li>
   <li>Diagnostics: errors and performance of the ad feature</li>
 </ul>
-<p>This information is used to show ads, verify rewards, measure ad performance, and prevent click fraud. The app <strong>requests only non-personalized ads</strong> (`npa=1`) and <strong>removes the Android Advertising ID (`AD_ID`) and Privacy Sandbox permissions</strong> from the app manifest so the advertising ID is neither collected nor used.</p>
+<p>This information is used to show ads, verify rewards, measure ad performance, and prevent click fraud. The app <strong>requests only non-personalized ads</strong> (npa=1) and <strong>removes the Android Advertising ID (AD_ID) and Privacy Sandbox permissions</strong> from the app manifest so the advertising ID is neither collected nor used.</p>
 <p>For how Google handles data, see the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</p>
 <h2>5. Permissions used by the app</h2>
 <ul>
@@ -118,7 +118,7 @@ ul { padding-left: 20px; }
 <h2>7. Retention and deletion</h2>
 <ul>
   <li><strong>Data on your device</strong>: My Songs, settings, hidden uploader list, terms acceptance, and your local favorite ID list are deleted when you delete them in the app or uninstall the app.</li>
-  <li><strong>Items uploaded to the Library</strong>: you can delete your own uploads at any time from <strong>Library → My Uploads</strong> or via <strong>Remove from Library</strong> in the item detail menu. Please note that deleting an item from the Library does not remove local copies already downloaded by other users.</li>
+  <li><strong>Items uploaded to the Library</strong>: you can delete your own uploads at any time from <strong>Library → My Uploads</strong> or via <strong>Delete from Library</strong> in the item detail menu. Please note that deleting an item from the Library does not remove local copies already downloaded by other users.</li>
   <li><strong>Before uninstalling the app</strong>: because the app uses anonymous authentication without a user account, there is no &quot;Delete Account&quot; button. <strong>Uninstalling the app removes the anonymous user ID on your device, but items you already uploaded to the Library remain on the server.</strong> If you want your uploaded items removed, delete them from <strong>My Uploads</strong> before uninstalling the app, or request deletion through our web contact form (geumbeong.github.io/gtempo/en/contact/) or the email below with the item title and approximate upload date.</li>
   <li><strong>Contact messages</strong>: deleted one year after receipt, or sooner if you ask.</li>
 </ul>
