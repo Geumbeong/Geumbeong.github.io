@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact GTempo</title>
+<style>
+:root { color-scheme: light dark; --bg: #ffffff; --text: #1d1d1f; --sub: #555; --line: #e5e5e5; --accent: #4a7a00; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0a0b0b; --text: #f0f0f0; --sub: #a0a0a0; --line: #222; --accent: #c9f24d; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+nav { font-size: 14px; margin-bottom: 24px; }
+nav a { margin-right: 16px; }
+a { color: var(--accent); }
+h1 { font-size: 26px; margin: 0 0 8px; }
+h2 { font-size: 19px; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+h3 { font-size: 16px; margin: 20px 0 4px; }
+p, li { color: var(--sub); }
+strong { color: var(--text); }
+ul { padding-left: 20px; }
+:root { --field: #f5f5f7; }
+@media (prefers-color-scheme: dark) { :root { --field: #17191a; } }
+form label { display: block; margin: 18px 0 0; color: var(--text); font-weight: 600; font-size: 15px; }
+select, textarea, input.text { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px 12px; font: inherit; color: var(--text); background: var(--field); border: 1px solid var(--line); border-radius: 10px; }
+textarea { resize: vertical; min-height: 160px; }
+.count { text-align: right; font-size: 13px; margin: 4px 0 0; }
+.hint { font-size: 14px; margin: 6px 0 0; }
+label.agree { display: flex; gap: 10px; align-items: center; }
+label.agree input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+button { margin-top: 22px; width: 100%; padding: 13px; font: inherit; font-weight: 700; border: 0; border-radius: 12px; background: var(--accent); color: var(--bg); cursor: pointer; }
+button:disabled { opacity: .35; cursor: default; }
+#status { min-height: 1.7em; margin-top: 14px; color: var(--text); }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">GTempo</a><a href="../support/">Support</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy Policy</a><a href="/gtempo/contact/" lang="ko">한국어</a></nav>
+<h1>Contact GTempo</h1>
+<p>Send us your questions or anything that bothered you. In the app, you can also use <strong>Settings → Contact Us</strong>.</p>
+<form id="contact" novalidate>
+  <label>Topic
+    <select name="category">
+      <option value="오류 신고">Bug report</option>
+      <option value="기능 제안">Feature request</option>
+      <option value="사용 방법">How to use</option>
+      <option value="기타">Other</option>
+    </select>
+  </label>
+  <label>Message
+    <textarea name="message" maxlength="2000" placeholder="What would you like to ask or tell us?"></textarea>
+  </label>
+  <p class="count"><span id="count">0</span> / 2,000 characters</p>
+  <label>Reply email (optional)
+    <input class="text" name="replyEmail" type="email" maxlength="254" autocomplete="email">
+  </label>
+  <p class="hint" id="emailHint">Leave it empty and we can't reply.</p>
+  <label>Device and app version (optional)
+    <input class="text" name="device" maxlength="100" placeholder="e.g. iPhone 15, 1.0.1 (bottom of Settings in the app)">
+  </label>
+  <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <label class="agree"><input type="checkbox" name="agreed"> I agree to the collection and use of my personal information</label>
+  <p class="hint">We use the topic, message, reply email, and the device and app version you enter only to review and answer your message, and delete them one year after we receive them (<a href="../privacy/">Privacy Policy</a>). If you don't agree, you can email us at <a href="mailto:geumbeong0628@gmail.com">geumbeong0628@gmail.com</a>.</p>
+  <button type="submit" disabled>Send</button>
+  <p id="status" role="status"></p>
+</form>
+<script>
+(() => {
+  const endpoint = "https://script.google.com/macros/s/AKfycbxGHiwhR4ROhdjJ53SFm8St0XQbjR3YOL62mRQxNHJz5PG6oCI3fFivn9dqzd0N--6L6w/exec";
+  const failText = "Couldn't send your message. Please email us at geumbeong0628@gmail.com.";
+  const form = document.getElementById("contact");
+  const button = form.querySelector("button");
+  const status = document.getElementById("status");
+  const emailOK = (v) => v === "" || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+  let sending = false;
+  const update = () => {
+    const message = form.message.value.trim(), email = form.replyEmail.value.trim();
+    document.getElementById("count").textContent = message.length.toLocaleString("en-US");
+    const hint = document.getElementById("emailHint");
+    hint.textContent = emailOK(email) ? "Leave it empty and we can't reply." : "Please check the email address.";
+    hint.style.color = emailOK(email) ? "" : "#e5484d";
+    button.disabled = sending || !(message && form.agreed.checked && emailOK(email));
+  };
+  form.addEventListener("input", update);
+  form.addEventListener("change", update);
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const email = form.replyEmail.value.trim();
+    const body = JSON.stringify({
+      category: form.category.value, message: form.message.value.trim(), replyEmail: email,
+      appVersion: "", device: form.device.value.trim(), os: "", source: "web", website: form.website.value,
+    });
+    sending = true;
+    update();
+    status.textContent = "Sending…";
+    try {
+      // text/plain이면 브라우저가 사전 확인(preflight) 없이 보낸다. Apps Script는 결과 주소로 이동시켜 JSON을 준다
+      const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body });
+      const reply = await response.json();
+      if (reply.ok) {
+        form.reset();
+        status.textContent = email ? "Sent. We'll reply to " + email + "." : "Sent. Thank you for your message.";
+      } else if (reply.error === "busy") {
+        status.textContent = "We can't receive messages right now. Please try again in a moment.";
+      } else if (reply.error === "invalid") {
+        status.textContent = "Please check your message or email address.";
+      } else {
+        status.textContent = failText;
+      }
+    } catch (error) {
+      status.textContent = failText;
+    }
+    sending = false;
+    update();
+  });
+  update();
+})();
+</script>
+</main>
+</body>
+</html>
