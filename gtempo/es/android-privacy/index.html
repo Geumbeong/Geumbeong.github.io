@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad de GTempo (Android)</title>
+<style>
+:root { color-scheme: light dark; --bg: #ffffff; --text: #1d1d1f; --sub: #555; --line: #e5e5e5; --accent: #4a7a00; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0a0b0b; --text: #f0f0f0; --sub: #a0a0a0; --line: #222; --accent: #c9f24d; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+nav { font-size: 14px; margin-bottom: 24px; }
+nav a { margin-right: 16px; }
+a { color: var(--accent); }
+h1 { font-size: 26px; margin: 0 0 8px; }
+h2 { font-size: 19px; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+h3 { font-size: 16px; margin: 20px 0 4px; }
+p, li { color: var(--sub); }
+strong { color: var(--text); }
+ul { padding-left: 20px; }
+
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">GTempo</a><a href="../support/">Soporte</a><a href="../contact/">Contacto</a><a href="../terms/">Términos</a><a href="../privacy/">Privacidad</a><a href="/gtempo/android-privacy/" lang="ko">한국어</a><a href="/gtempo/en/android-privacy/" lang="en">English</a><a href="/gtempo/ja/android-privacy/" lang="ja">日本語</a><a href="/gtempo/zh-tw/android-privacy/" lang="zh-Hant">繁體中文</a></nav>
+<h1>Política de privacidad de GTempo (Android)</h1>
+<p>Última actualización: 15 de diciembre de 2026</p>
+<p>Esta es una traducción al español de la política de privacidad en coreano. Si hubiera alguna diferencia entre ambas, prevalecerá la versión en coreano.</p>
+<p>GTempo (la «app») es una app de metrónomo para practicar canciones anotando el BPM, el compás y la cantidad de compases de cada sección. GTempo para Android no requiere registro ni inicio de sesión, no tiene planes de pago ni compras dentro de la app, y no usa herramientas de análisis (como Firebase Analytics). A partir de la versión 1.1.0, cuando usas la función <strong>Biblioteca</strong>, la Autenticación Anónima de Google Firebase asigna un ID de usuario aleatorio por dispositivo, las canciones y rutinas de práctica subidas junto con las reacciones y los reportes se almacenan en el servidor, y se muestran anuncios recompensados. Esta política explica qué guarda la app en tu dispositivo, qué se procesa para la Biblioteca, los anuncios y las consultas directas, qué permisos del dispositivo se utilizan, cuánto tiempo se conservan los datos y cómo eliminarlos.</p>
+<h2>1. Información almacenada en tu dispositivo</h2>
+<ul>
+  <li>Las canciones y rutinas de práctica que creas (título, artista, BPM, compás, cantidad de compases, acentos de cada sección, cuenta previa, sección inicial, notas y copias locales descargadas de la Biblioteca) y los ajustes de la app (sonido del clic, conteo por voz, etc.) se almacenan <strong>solo en el almacenamiento privado de la app en este dispositivo</strong>.</li>
+  <li>Los siguientes datos relacionados con la Biblioteca también se almacenan <strong>solo en este dispositivo</strong> y no se envían a nuestro servidor: tu lista de creadores ocultos (bloqueados), si aceptaste los Términos de uso de la Biblioteca (solo en la versión 1.1.0) y una lista local de IDs de elementos que marcaste como favoritos (usada para cargar tus favoritos).</li>
+  <li>El conteo por voz (&quot;One, Two, Three, Four&quot; o &quot;하나, 둘, 셋, 넷&quot;) se sintetiza en el dispositivo mediante la función integrada de texto a voz (TTS) de Android. Ten en cuenta que el motor de voz configurado en tu dispositivo puede ser una app de terceros (como Google), y el tratamiento de ese motor sigue la política de privacidad de su proveedor.</li>
+  <li>Esta información puede incluirse en la copia de seguridad automática de Android; las copias de seguridad y restauraciones del dispositivo siguen las políticas de Google y del fabricante de tu dispositivo.</li>
+</ul>
+<h2>2. Biblioteca (información almacenada en el servidor)</h2>
+<p>Cuando abres la pestaña Biblioteca o subes una canción o rutina de práctica a la Biblioteca, la Autenticación Anónima de Google Firebase genera un ID de usuario anónimo aleatorio para el dispositivo. No se recopilan datos de registro como correo electrónico, nombre, número de teléfono o contraseña. Los datos de la Biblioteca se almacenan en Google Firebase (Cloud Firestore, región de Seúl, Corea del Sur).</p>
+<p><strong>Verificación de la app (Firebase App Check)</strong> — Para confirmar que las solicitudes a la Biblioteca provienen de la app genuina de GTempo y no de una app modificada o un script automatizado, la app usa Firebase App Check. En Android, la API Play Integrity de los Servicios de Google Play comprueba si la app es la versión genuina de Google Play y si el dispositivo está en un estado normal; Firebase utiliza ese veredicto para emitir un token de corta duración que se adjunta a las solicitudes de la Biblioteca. En este proceso no se envía información que te identifique personalmente, como tu nombre, datos de contacto o ID de publicidad, y el resultado se usa únicamente para prevenir abusos en la Biblioteca.</p>
+<p><strong>Qué se almacena</strong></p>
+<ul>
+  <li>Canciones y rutinas de práctica subidas (públicas): tipo (canción o rutina de práctica), título, artista (o creador en las rutinas de práctica), estructura de tempo por sección (nombre de sección, BPM, compás, cantidad de compases, acentos, cuenta previa, sección inicial, ajuste de avisos), notas, palabras clave de búsqueda, ID de usuario anónimo del autor, fecha y hora de subida, plataforma (iOS/Android), conteos de me gusta/favoritos/reportes y estado de ocultación</li>
+  <li>Registro de cuota diaria de subida: por cada ID de usuario anónimo, la fecha (hora estándar de Corea, KST), el número de subidas de ese día (hasta 4 por día) y el ID del último elemento subido</li>
+  <li>Registros de me gusta, favoritos y reportes: por cada ID de usuario anónimo, la marca de tiempo; en el caso de los reportes, el motivo (inapropiado, spam, derechos de autor u otro) y, en reportes por derechos de autor, el detalle (letra, partituras/tablaturas, audio u otro)</li>
+</ul>
+<p><strong>Qué es público</strong></p>
+<ul>
+  <li>El contenido de las canciones y rutinas de práctica subidas y el ID de usuario anónimo de quien las subió son visibles para otros usuarios de la Biblioteca (salvo que se oculten automáticamente tras recibir reportes de 4 usuarios distintos).</li>
+  <li>Los registros de cuota diaria de subida y los registros individuales de me gusta, favoritos y reportes no son visibles para otros usuarios.</li>
+</ul>
+<p><strong>Finalidad</strong></p>
+<ul>
+  <li>Compartir y buscar canciones y rutinas de práctica, aplicar el límite diario de subidas (4 por día), contar me gusta y favoritos, y gestionar reportes de contenido inapropiado o infracción de derechos de autor, incluida la ocultación automática al llegar a 4 reportes</li>
+</ul>
+<p><strong>Conservación</strong></p>
+<ul>
+  <li>Las canciones y rutinas de práctica subidas se conservan hasta que las elimines en la app o hasta que se retiren por incumplir los términos o tras una solicitud de eliminación.</li>
+  <li>Los registros de cuota diaria de subida se sobrescriben en el mismo lugar con la nueva fecha y el nuevo conteo cuando vuelves a subir contenido en un día posterior.</li>
+  <li>Los registros de me gusta y favoritos se conservan hasta que los retires. Los registros de reportes se conservan para evitar reportes duplicados y para su revisión de moderación.</li>
+</ul>
+<h2>3. Contacto</h2>
+<p>GTempo para Android no incluye un formulario de contacto dentro de la app. Puedes escribirnos directamente por correo electrónico mediante <strong>Ajustes → Contacto</strong> o usar nuestro formulario de contacto web (geumbeong.github.io/gtempo/es/contact/).</p>
+<ul>
+  <li>Qué recibimos: tu mensaje de correo electrónico y la dirección del remitente (o, desde el formulario de contacto web, el asunto, el mensaje y cualquier correo de respuesta, dispositivo y versión de la app que decidas introducir)</li>
+  <li>Finalidad: revisar y responder tu mensaje, investigar problemas y tramitar solicitudes de eliminación de elementos de la Biblioteca</li>
+  <li>Conservación: un año desde el día en que lo recibimos, o antes si lo solicitas</li>
+  <li>Las canciones y los ajustes de la app en tu dispositivo no se incluyen en los mensajes.</li>
+</ul>
+<h2>4. Anuncios</h2>
+<p>Justo antes de descargar desde la Biblioteca, la app muestra un <strong>anuncio recompensado</strong> de Google AdMob (en la versión 1.1.0, también justo antes de subir contenido). No hay anuncios intersticiales después de guardar o editar una canción, y nunca aparecen anuncios mientras el metrónomo está sonando. Si un anuncio no se carga, la app continúa sin mostrarlo.</p>
+<p>La función de anuncios se activa cuando abres la pestaña Biblioteca (en la versión 1.1.0, también cuando inicias una subida), y mientras se cargan y muestran anuncios, Google puede recopilar y procesar lo siguiente:</p>
+<ul>
+  <li>Información del dispositivo: modelo del dispositivo, versión de Android e identificadores no publicitarios como un App Set ID limitado a apps del mismo desarrollador</li>
+  <li>Ubicación aproximada: estimada a partir de tu dirección IP</li>
+  <li>Interacción con anuncios: si un anuncio se mostró, se vio hasta el final o se tocó</li>
+  <li>Diagnóstico: errores y rendimiento de la función de anuncios</li>
+</ul>
+<p>Esta información se utiliza para mostrar anuncios, verificar recompensas, medir el rendimiento de los anuncios y prevenir el fraude de clics. La app <strong>solicita únicamente anuncios no personalizados</strong> (npa=1) y <strong>elimina los permisos de ID de publicidad de Android (AD_ID) y Privacy Sandbox</strong> del manifiesto de la app, por lo que el ID de publicidad no se recopila ni se utiliza.</p>
+<p>Para saber cómo trata Google los datos, consulta la <a href="https://policies.google.com/privacy">Política de privacidad de Google</a> y <a href="https://policies.google.com/technologies/partner-sites">Cómo utiliza Google la información de sitios web o aplicaciones que utilizan nuestros servicios</a>.</p>
+<h2>5. Permisos utilizados por la app</h2>
+<ul>
+  <li><strong>Acceso a internet (INTERNET)</strong>: Se usa para la Biblioteca (explorar, subir, descargar y reportar canciones/rutinas) y mostrar anuncios recompensados.</li>
+  <li><strong>Notificaciones (POST_NOTIFICATIONS) y servicio en primer plano de reproducción multimedia (FOREGROUND_SERVICE_MEDIA_PLAYBACK)</strong>: Se usan únicamente para mostrar una notificación de reproducción para que el metrónomo siga sonando con la pantalla apagada o en segundo plano. Nunca se utilizan para marketing ni notificaciones push.</li>
+  <li><strong>Bloqueo de suspensión (WAKE_LOCK)</strong>: Se usa para mantener ininterrumpida la reproducción de audio mientras el metrónomo está en funcionamiento.</li>
+</ul>
+<h2>6. Servicios de terceros y transferencias internacionales de datos</h2>
+<p>La información de las secciones 2 (Biblioteca), 3 (Contacto) y 4 (Anuncios) se procesa mediante servicios externos proporcionados por Google LLC y puede transferirse fuera de Corea del Sur de la siguiente manera.</p>
+<p><strong>Biblioteca (Google Firebase)</strong></p>
+<ul>
+  <li>Destinatario: Google LLC (los datos de contacto figuran en la Política de privacidad de Google)</li>
+  <li>País: los datos de Cloud Firestore se almacenan en Corea del Sur (región de Seúl); la Autenticación Anónima de Firebase puede transmitir datos a Estados Unidos y otros países donde Google opera servidores</li>
+  <li>Elementos: ID de usuario anónimo, los datos de la Biblioteca indicados en la sección 2 y el token de App Check</li>
+  <li>Cuándo y cómo: se envía a través de una conexión a internet cifrada (HTTPS/TLS) cuando abres la Biblioteca, subes elementos o reaccionas/reportas</li>
+  <li>Finalidad: autenticación anónima, verificación de la app genuina, almacenamiento y entrega de elementos de la Biblioteca, aplicación de límites diarios de subida y procesamiento de reportes</li>
+  <li>Conservación: igual que los plazos de conservación indicados en la sección 2</li>
+  <li>Cómo rechazarlo: no se envía nada a menos que abras la pestaña Biblioteca o empieces a subir contenido. El metrónomo y Mis canciones siguen funcionando con normalidad.</li>
+</ul>
+<p><strong>Contacto (Correo electrónico / Formulario de contacto web)</strong></p>
+<ul>
+  <li>Destinatario: Google LLC (Gmail; y Google Apps Script / Google Sheets cuando se usa el formulario de contacto web)</li>
+  <li>País: Estados Unidos y otros países donde Google opera servidores</li>
+  <li>Elementos: la información indicada en la sección 3</li>
+  <li>Cuándo y cómo: se envía a través de una conexión a internet cifrada (HTTPS) cuando envías un mensaje</li>
+  <li>Finalidad: recibir, conservar y responder mensajes</li>
+  <li>Conservación: un año desde el día en que lo recibimos</li>
+  <li>Cómo rechazarlo: no se envía nada a menos que envíes un mensaje. El resto de la app funciona con normalidad.</li>
+</ul>
+<p><strong>Anuncios (Google AdMob)</strong></p>
+<ul>
+  <li>Destinatario: Google LLC (los datos de contacto figuran en la Política de privacidad de Google)</li>
+  <li>País: Estados Unidos y otros países donde Google opera servidores</li>
+  <li>Elementos: los datos relacionados con anuncios indicados en la sección 4</li>
+  <li>Cuándo y cómo: se envía a través de una conexión a internet cifrada (HTTPS/TLS) cuando la app carga y muestra anuncios</li>
+  <li>Finalidad: mostrar anuncios recompensados, medir el rendimiento de los anuncios y prevenir el fraude de clics</li>
+  <li>Conservación: según las políticas de Google</li>
+  <li>Cómo rechazarlo: la app no activa la función de anuncios hasta que abres la pestaña Biblioteca (en la versión 1.1.0, o inicias una subida). Para rechazarlo, puedes evitar usar la Biblioteca o dejar de usar la app.</li>
+</ul>
+<h2>7. Conservación y eliminación</h2>
+<ul>
+  <li><strong>Datos en tu dispositivo</strong>: Mis canciones, los ajustes, la lista de creadores ocultos, la aceptación de los términos (solo en la versión 1.1.0) y tu lista local de IDs favoritos se eliminan cuando los borras en la app o desinstalas la app.</li>
+  <li><strong>Elementos subidos a la Biblioteca</strong>: puedes eliminar tus propias publicaciones en cualquier momento desde <strong>Biblioteca → Mis publicaciones</strong> o mediante <strong>Eliminar de la Biblioteca</strong> en el menú de detalle del elemento. Ten en cuenta que eliminar un elemento de la Biblioteca no borra las copias locales que otros usuarios ya hayan descargado.</li>
+  <li><strong>Antes de desinstalar la app</strong>: como la app usa autenticación anónima sin una cuenta de usuario, no existe un botón «Eliminar cuenta». <strong>Al desinstalar la app se elimina el ID de usuario anónimo en tu dispositivo, pero los elementos que ya hayas subido a la Biblioteca permanecen en el servidor.</strong> Si deseas que se retiren tus publicaciones, elimínalas desde <strong>Mis publicaciones</strong> antes de desinstalar la app, o solicita su eliminación mediante nuestro formulario de contacto web (geumbeong.github.io/gtempo/es/contact/) o el correo de abajo indicando el título del elemento y la fecha aproximada de subida.</li>
+  <li><strong>Mensajes de contacto</strong>: se eliminan un año después de su recepción, o antes si lo solicitas.</li>
+</ul>
+<h2>8. Tus derechos</h2>
+<ul>
+  <li>Puedes editar o eliminar tus canciones locales en la app en cualquier momento, y eliminar tus publicaciones desde <strong>Mis publicaciones</strong>.</li>
+  <li>Puedes solicitar la eliminación de elementos de la Biblioteca que permanezcan en el servidor, o solicitar ver, corregir, eliminar o detener el tratamiento de los mensajes que enviaste, mediante nuestro formulario de contacto web o el correo indicado abajo.</li>
+  <li>Para la información tratada por Google en relación con los anuncios, puedes dirigir tus solicitudes directamente a Google.</li>
+  <li>Si tienes preguntas sobre esta política, escríbenos al contacto que figura abajo.</li>
+</ul>
+<h2>9. Privacidad infantil</h2>
+<p>La app no pregunta tu edad ni recopila datos de registro de cuenta o nombre real. Si eres menor de 14 años, obtén el consentimiento de tu madre, padre o tutor legal antes de subir contenido a la Biblioteca o ponerte en contacto con nosotros.</p>
+<h2>10. Seguridad</h2>
+<p>Los datos en tu dispositivo se guardan únicamente en el espacio de almacenamiento interno que Android mantiene separado para cada app. Todo el tráfico de red de la Biblioteca y los anuncios utiliza conexiones cifradas (HTTPS/TLS). Firebase App Check confirma que las solicitudes provienen de la app genuina, y las Reglas de Seguridad de Firestore exigen autenticación anónima, impiden que otros editen o eliminen tus publicaciones y aplican en el servidor el límite diario de 4 subidas. Los mensajes de contacto se conservan únicamente en una cuenta de Google accesible solo por el desarrollador.</p>
+<h2>11. Responsable de privacidad y contacto</h2>
+<ul>
+  <li>Responsable de privacidad: 이동현</li>
+  <li>Correo electrónico: <a href="mailto:geumbeong0628@gmail.com">geumbeong0628@gmail.com</a></li>
+</ul>
+<p>Para denunciar o recibir asesoramiento sobre una vulneración de privacidad, puedes contactar con:</p>
+<ul>
+  <li>Centro de Denuncias de Privacidad de la Agencia de Seguridad e Internet de Corea (KISA): privacy.kisa.or.kr / 118 (en Corea)</li>
+  <li>Comité de Mediación de Disputas de Información Personal: www.kopico.go.kr / 1833-6972</li>
+</ul>
+<h2>12. Cambios en esta política</h2>
+<p>Si esta política cambia, te lo comunicaremos mediante una actualización de la app y en esta página.</p>
+</main>
+</body>
+</html>

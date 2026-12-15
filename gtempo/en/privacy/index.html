@@ -23,20 +23,21 @@ ul { padding-left: 20px; }
 </head>
 <body>
 <main>
-<nav><a href="../">GTempo</a><a href="../support/">Support</a><a href="../contact/">Contact</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy Policy</a><a href="/gtempo/privacy/" lang="ko">한국어</a></nav>
+<nav><a href="../">GTempo</a><a href="../support/">Support</a><a href="../contact/">Contact</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy Policy</a><a href="/gtempo/privacy/" lang="ko">한국어</a><a href="/gtempo/ja/privacy/" lang="ja">日本語</a><a href="/gtempo/zh-tw/privacy/" lang="zh-Hant">繁體中文</a><a href="/gtempo/es/privacy/" lang="es">Español</a></nav>
 <h1>GTempo Privacy Policy</h1>
-<p>Last updated: December 5, 2026</p>
+<p>Last updated: December 15, 2026</p>
 <p>This is an English translation of the Korean privacy policy. If the two differ, the Korean version applies.</p>
 <p>GTempo (the &quot;app&quot;) is a metronome app for practicing songs by writing down the BPM, time signature, and bar count of each section. The app has no sign-up or login, no paid plans or in-app purchases, and no analytics tools (such as Firebase Analytics). Starting with version 1.1.0, when you use the <strong>Library</strong> feature, Google Firebase Anonymous Authentication assigns a random user ID per device, uploaded songs and practice routines along with reactions and reports are stored on the server, and rewarded ads are shown. This policy explains what the app stores on your device, what is processed for the Library, Contact Us, and ads, how long data is kept, and how to delete it.</p>
 <h2>1. Information stored on your device</h2>
 <ul>
   <li>Songs and practice routines you create (title, artist, BPM, time signature, bar count, accents of each section, count-in, start section, notes, and local copies downloaded from the Library) and app settings (click sound, voice count, etc.) are stored <strong>only on this device</strong>.</li>
-  <li>The following Library-related data is also stored <strong>only on this device</strong> and is not sent to our server: your list of hidden (blocked) uploaders, whether you accepted the Library Terms of Use, and a local list of item IDs you favorited (used to load your favorites).</li>
+  <li>The following Library-related data is also stored <strong>only on this device</strong> and is not sent to our server: your list of hidden (blocked) uploaders, whether you accepted the Library Terms of Use (version 1.1.0 only), and a local list of item IDs you favorited (used to load your favorites).</li>
   <li>Voice counts (&quot;One, Two, Three, Four&quot; or &quot;하나, 둘, 셋, 넷&quot;) and section name cues (&quot;Chorus&quot;, &quot;Verse 1&quot;, etc.) are made on the device with its built-in speech synthesis and are not sent anywhere.</li>
   <li>This information may be included in iOS device backups (such as iCloud Backup), which follow Apple's policies.</li>
 </ul>
 <h2>2. Library (information stored on the server)</h2>
 <p>When you open the Library tab or upload a song or practice routine to the Library, Google Firebase Anonymous Authentication generates a random anonymous user ID for the device. No sign-up details such as an email address, name, phone number, or password are collected. Library data is stored in Google Firebase (Cloud Firestore, Seoul region, South Korea).</p>
+<p><strong>App verification (Firebase App Check)</strong> — To confirm that Library requests come from the genuine GTempo app rather than a modified app or an automated script, the app uses Firebase App Check. On iOS, Apple's App Attest produces an on-device attestation that the app is genuine; Firebase verifies it with Apple and issues a short-lived token that is attached to Library requests. No personally identifying information such as your name, contact details, or advertising identifier is sent in this process, and the result is used only to prevent abuse of the Library.</p>
 <p><strong>What is stored</strong></p>
 <ul>
   <li>Uploaded songs and practice routines (public): type (song or practice routine), title, artist (or creator for practice routines), per-section tempo structure (section name, BPM, time signature, bar count, accents, count-in, start section, cue setting), notes, search keywords, uploader's anonymous user ID, upload timestamp, platform (iOS/Android), like/favorite/report counts, and hidden status</li>
@@ -69,8 +70,8 @@ ul { padding-left: 20px; }
   <li>Messages you email to us directly are handled for the same purpose and period.</li>
 </ul>
 <h2>4. Ads</h2>
-<p>Right before you upload to or download from the Library, the app shows a Google AdMob <strong>rewarded ad</strong>. There are no interstitial ads after saving or editing a song, and ads never appear while the metronome is playing. If an ad fails to load, the upload or download proceeds without an ad.</p>
-<p>The ad feature turns on when you open the Library tab or start uploading to the Library, and while ads are loaded and shown, Google may collect and process the following:</p>
+<p>Right before you download from the Library, the app shows a Google AdMob <strong>rewarded ad</strong> (in version 1.1.0, also right before you upload). There are no interstitial ads after saving or editing a song, and ads never appear while the metronome is playing. If an ad fails to load, the app continues without an ad.</p>
+<p>The ad feature turns on when you open the Library tab (in version 1.1.0, also when you start uploading), and while ads are loaded and shown, Google may collect and process the following:</p>
 <ul>
   <li>Device information: device model, OS version, and a device identifier used only within apps from the same developer</li>
   <li>Approximate location: estimated from your IP address</li>
@@ -85,9 +86,9 @@ ul { padding-left: 20px; }
 <ul>
   <li>Recipient: Google LLC (contact details are in the Google Privacy Policy)</li>
   <li>Country: Cloud Firestore data is stored in South Korea (Seoul region); Firebase Anonymous Authentication may transmit data to the United States and other countries where Google runs servers</li>
-  <li>Items: anonymous user ID and the Library data listed in section 2</li>
+  <li>Items: anonymous user ID, the Library data listed in section 2, and the App Check token</li>
   <li>When and how: sent over an encrypted internet connection (HTTPS/TLS) when you open the Library, upload items, or react/report</li>
-  <li>Purpose: anonymous authentication, storing and serving Library items, enforcing daily upload limits, and processing reports</li>
+  <li>Purpose: anonymous authentication, verifying the genuine app, storing and serving Library items, enforcing daily upload limits, and processing reports</li>
   <li>Retention: same as the retention periods in section 2</li>
   <li>How to refuse: nothing is sent unless you open the Library tab or start uploading. The metronome and My Songs continue to work normally.</li>
 </ul>
@@ -109,11 +110,11 @@ ul { padding-left: 20px; }
   <li>When and how: sent over an encrypted internet connection when the app loads and shows ads</li>
   <li>Purpose: showing rewarded ads, measuring ad performance, and preventing click fraud</li>
   <li>Retention: according to Google's policies</li>
-  <li>How to refuse: the app does not turn on the ad feature until you open the Library tab or start uploading to the Library. To refuse, you can avoid using the Library or stop using the app.</li>
+  <li>How to refuse: the app does not turn on the ad feature until you open the Library tab (in version 1.1.0, or start uploading). To refuse, you can avoid using the Library or stop using the app.</li>
 </ul>
 <h2>6. Retention and deletion</h2>
 <ul>
-  <li><strong>Data on your device</strong>: My Songs, settings, hidden uploader list, terms acceptance, and your local favorite ID list are deleted when you delete them in the app or uninstall the app.</li>
+  <li><strong>Data on your device</strong>: My Songs, settings, hidden uploader list, terms acceptance (version 1.1.0 only), and your local favorite ID list are deleted when you delete them in the app or uninstall the app.</li>
   <li><strong>Items uploaded to the Library</strong>: you can delete your own uploads at any time from <strong>Library → My Uploads</strong> or via <strong>Remove from Library</strong> in the item detail menu. Please note that deleting an item from the Library does not remove local copies already downloaded by other users.</li>
   <li><strong>Before uninstalling the app</strong>: because the app uses anonymous authentication without a user account, there is no &quot;Delete Account&quot; button. <strong>Uninstalling the app removes the anonymous user ID on your device, but items you already uploaded to the Library remain on the server.</strong> If you want your uploaded items removed, delete them from <strong>My Uploads</strong> before uninstalling the app, or request deletion through <strong>Settings → Contact Us</strong> (or the web contact form / email below) with the item title and approximate upload date.</li>
   <li><strong>Contact messages</strong>: deleted automatically from Google Sheets and Gmail one year after receipt, or sooner if you ask.</li>
@@ -128,7 +129,7 @@ ul { padding-left: 20px; }
 <h2>8. Children's privacy</h2>
 <p>The app does not ask for your age and does not collect account registration or real-name details. If you are under 14, please get the consent of a parent or legal guardian before uploading to the Library or contacting us.</p>
 <h2>9. Security</h2>
-<p>Data on your device is stored only in the storage space iOS keeps separate for each app. All Library, contact, and ad network traffic uses encrypted connections (HTTPS/TLS). Firestore Security Rules require anonymous authentication, prevent others from editing or deleting your uploads, and enforce the daily 4-upload limit on the server. Contact messages are kept only in a Google account accessible solely by the developer.</p>
+<p>Data on your device is stored only in the storage space iOS keeps separate for each app. All Library, contact, and ad network traffic uses encrypted connections (HTTPS/TLS). Firebase App Check confirms that requests come from the genuine app, and Firestore Security Rules require anonymous authentication, prevent others from editing or deleting your uploads, and enforce the daily 4-upload limit on the server. Contact messages are kept only in a Google account accessible solely by the developer.</p>
 <h2>10. Privacy officer and contact</h2>
 <ul>
   <li>Privacy officer: 이동현</li>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTempo 隱私權政策</title>
+<style>
+:root { color-scheme: light dark; --bg: #ffffff; --text: #1d1d1f; --sub: #555; --line: #e5e5e5; --accent: #4a7a00; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0a0b0b; --text: #f0f0f0; --sub: #a0a0a0; --line: #222; --accent: #c9f24d; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+nav { font-size: 14px; margin-bottom: 24px; }
+nav a { margin-right: 16px; }
+a { color: var(--accent); }
+h1 { font-size: 26px; margin: 0 0 8px; }
+h2 { font-size: 19px; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+h3 { font-size: 16px; margin: 20px 0 4px; }
+p, li { color: var(--sub); }
+strong { color: var(--text); }
+ul { padding-left: 20px; }
+
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">GTempo</a><a href="../support/">支援</a><a href="../contact/">聯絡我們</a><a href="../terms/">使用條款</a><a href="../privacy/">隱私權政策</a><a href="/gtempo/privacy/" lang="ko">한국어</a><a href="/gtempo/en/privacy/" lang="en">English</a><a href="/gtempo/ja/privacy/" lang="ja">日本語</a><a href="/gtempo/es/privacy/" lang="es">Español</a></nav>
+<h1>GTempo 隱私權政策</h1>
+<p>最後更新：2026 年 12 月 15 日</p>
+<p>本文件為韓文版隱私權政策之繁體中文譯本。若兩者內容有所差異，概以韓文版為準。</p>
+<p>GTempo（以下簡稱「本 App」）是一款讓使用者記錄歌曲各段落的 BPM、拍號與小節數以進行練習的節拍器應用程式。本 App 不提供註冊或登入功能，沒有付費方案或應用程式內購買，亦未使用任何分析工具（例如 Firebase Analytics）。自 1.1.0 版本起，當您使用<strong>曲庫</strong>功能時，Google Firebase 匿名驗證會為每台裝置指派一組隨機的使用者 ID，您上傳的歌曲與練習課表，以及按讚、收藏與檢舉紀錄將會儲存於伺服器，且畫面會顯示獎勵廣告。本政策說明本 App 會在您的裝置上儲存哪些資料、為提供曲庫、聯絡我們及廣告功能會處理哪些資料、資料保存期限，以及如何刪除資料。</p>
+<h2>1. 儲存於您裝置上的資訊</h2>
+<ul>
+  <li>您建立的歌曲與練習課表（歌曲名稱、演出者、BPM、拍號、小節數、各段落重音、預備拍、起始段落、備註，以及從曲庫下載的本機副本）與 App 設定（節拍音效、語音數拍等）<strong>僅儲存於此裝置上</strong>。</li>
+  <li>以下與曲庫相關的資料同樣<strong>僅儲存於此裝置上</strong>，不會傳送至我們的伺服器：您隱藏（封鎖）的作者名單、是否已同意曲庫使用條款（僅限 1.1.0 版本），以及您收藏項目的本機 ID 清單（用於載入您的收藏）。</li>
+  <li>語音數拍（「One, Two, Three, Four」或「하나, 둘, 셋, 넷」）及段落名稱提示（「Chorus」、「Verse 1」等）皆透過裝置內建的語音合成功能於本機產生，不會傳送至任何外部伺服器。</li>
+  <li>上述資訊可能會包含於 iOS 裝置備份（例如 iCloud 備份）中，相關處理依循 Apple 的政策。</li>
+</ul>
+<h2>2. 曲庫（儲存於伺服器的資訊）</h2>
+<p>當您開啟「曲庫」分頁，或將歌曲或練習課表上傳至曲庫時，Google Firebase 匿名驗證會為該裝置產生一組隨機的匿名使用者 ID。本 App 不會收集電子郵件地址、姓名、電話號碼或密碼等註冊資料。曲庫資料儲存於 Google Firebase（Cloud Firestore，韓國首爾區域）。</p>
+<p><strong>App 驗證（Firebase App Check）</strong> — 為確認曲庫請求確實來自正版 GTempo App，而非經竄改的應用程式或自動化腳本，本 App 使用 Firebase App Check。在 iOS 上，Apple 的 App Attest 會於裝置端產生證明 App 為正版的認證；Firebase 會向 Apple 驗證該認證，並核發一組短期權杖附加於曲庫請求中。此過程不會傳送您的姓名、聯絡方式或廣告識別碼等任何可識別個人身分的資訊，驗證結果僅用於防止曲庫遭到濫用。</p>
+<p><strong>儲存的資料項目</strong></p>
+<ul>
+  <li>上傳的歌曲與練習課表（公開）：類型（歌曲或練習課表）、名稱、演出者（練習課表則為作者）、各段落速度結構（段落名稱、BPM、拍號、小節數、重音、預備拍、起始段落、提示設定）、備註、搜尋關鍵字、上傳者的匿名使用者 ID、上傳時間戳記、平台（iOS/Android）、按讚／收藏／檢舉次數，以及隱藏狀態</li>
+  <li>每日上傳額度紀錄：依匿名使用者 ID 記錄日期（韓國標準時間）、當日上傳次數（每日上限 4 次），以及最後上傳項目的 ID</li>
+  <li>按讚、收藏與檢舉紀錄：依匿名使用者 ID 記錄時間戳記；若為檢舉，另記錄檢舉原因（不當內容、垃圾訊息、著作權或其他），選擇著作權檢舉時則包含詳細類型（歌詞、樂譜／六線譜、音訊或其他）</li>
+</ul>
+<p><strong>公開顯示的內容</strong></p>
+<ul>
+  <li>上傳的歌曲與練習課表內容，以及上傳者的匿名使用者 ID 會對其他曲庫使用者公開（除非因受到 4 位不同使用者檢舉而自動隱藏）。</li>
+  <li>每日上傳額度紀錄，以及個別的按讚、收藏與檢舉紀錄不會對其他使用者公開。</li>
+</ul>
+<p><strong>使用目的</strong></p>
+<ul>
+  <li>分享與搜尋歌曲及練習課表、執行每日上傳次數限制（每日 4 次）、統計按讚與收藏數，以及處理不當內容或侵害著作權之檢舉（包含累計 4 次檢舉時自動隱藏）</li>
+</ul>
+<p><strong>保存期限</strong></p>
+<ul>
+  <li>上傳的歌曲與練習課表將保存至您在 App 內將其刪除，或因違反條款或收到刪除請求而移除為止。</li>
+  <li>每日上傳額度紀錄會在您之後於不同日期上傳時，以新的日期與次數直接覆寫更新。</li>
+  <li>按讚與收藏紀錄將保存至您取消操作為止。檢舉紀錄則會保留以防止重複檢舉及供審核處理之用。</li>
+</ul>
+<h2>3. 聯絡我們</h2>
+<p>當您透過 App 內的<strong>設定 → 聯絡我們</strong>，或透過網頁聯絡表單（geumbeong.github.io/gtempo/zh-tw/contact/）傳送訊息時，我們會收到以下資訊。傳送前系統會徵求您的同意，即使不同意，您仍可使用本 App 的所有其他功能。</p>
+<ul>
+  <li>我們收到的資料：問題類型與訊息內容、回覆電子郵件（選填）、裝置型號、iOS 版本與 App 版本（透過 App 傳送時會自動帶入；透過網頁表單則僅收集您主動填寫的欄位）</li>
+  <li>使用目的：確認與回覆您的訊息、排查問題，以及處理曲庫項目刪除請求</li>
+  <li>保存期限：自收到之日起保存一年，期滿後自動刪除</li>
+  <li>處理方式：透過開發者 Google 帳號下的 Google Apps Script 接收，並保存於 Gmail 與 Google 試算表</li>
+  <li>裝置上的歌曲與 App 設定不會包含在訊息中。</li>
+  <li>您直接寄送電子郵件給我們的訊息，亦依相同目的與期限處理。</li>
+</ul>
+<h2>4. 廣告</h2>
+<p>在您從曲庫下載項目之前，本 App 會顯示一則 Google AdMob <strong>獎勵廣告</strong>（1.1.0 版本中，上傳前亦會顯示）。儲存或編輯歌曲後不會出現插頁式廣告，節拍器播放期間也絕不會顯示廣告。若廣告載入失敗，App 會略過廣告並繼續執行。</p>
+<p>廣告功能僅在您開啟「曲庫」分頁時啟動（1.1.0 版本中，於開始上傳時亦會啟動）；在載入與顯示廣告期間，Google 可能會收集並處理以下資料：</p>
+<ul>
+  <li>裝置資訊：裝置型號、OS 版本，以及僅供同一開發者旗下 App 使用的裝置識別碼</li>
+  <li>大約位置：依據您的 IP 位址推估</li>
+  <li>廣告互動：廣告是否已顯示、是否完整觀看或點擊</li>
+  <li>診斷資訊：廣告功能的錯誤與效能資料</li>
+</ul>
+<p>這些資訊用於顯示廣告、驗證獎勵、評估廣告成效及防止點擊詐欺。本 App <strong>僅請求非個人化廣告</strong>（npa=1），且因不會向您請求 App 追蹤透明度（ATT）權限，您的廣告識別碼（IDFA）不會提供給 Google。</p>
+<p>關於 Google 如何處理資料，請參閱 <a href="https://policies.google.com/privacy">Google 隱私權政策</a> 及 <a href="https://policies.google.com/technologies/partner-sites">Google 如何使用來自使用其服務的網站或應用程式的資訊</a>。</p>
+<h2>5. 第三方服務與國際資料傳輸</h2>
+<p>第 2 條（曲庫）、第 3 條（聯絡我們）與第 4 條（廣告）所述之資訊，係透過 Google LLC 提供的外部服務進行處理，並可能依下列方式傳輸至韓國境外。</p>
+<p><strong>曲庫（Google Firebase）</strong></p>
+<ul>
+  <li>接收對象：Google LLC（聯絡方式請見 Google 隱私權政策）</li>
+  <li>傳輸國家／地區：Cloud Firestore 資料儲存於韓國（首爾區域）；Firebase 匿名驗證可能會將資料傳輸至美國及其他設有 Google 伺服器的國家／地區</li>
+  <li>傳輸項目：匿名使用者 ID、第 2 條所列之曲庫資料，以及 App Check 權杖</li>
+  <li>傳輸時機與方式：當您開啟曲庫、上傳項目或進行互動／檢舉時，透過加密網際網路連線（HTTPS/TLS）傳送</li>
+  <li>目的：匿名驗證、驗證正版 App、儲存與提供曲庫項目、執行每日上傳上限及處理檢舉</li>
+  <li>保存期限：與第 2 條所列之保存期限相同</li>
+  <li>拒絕方式：除非您開啟「曲庫」分頁或開始上傳，否則不會傳送任何資料。節拍器與「我的歌曲」仍可正常使用。</li>
+</ul>
+<p><strong>聯絡我們（Google Apps Script、Gmail、Google 試算表）</strong></p>
+<ul>
+  <li>接收對象：Google LLC（聯絡方式請見 Google 隱私權政策）</li>
+  <li>傳輸國家／地區：美國及其他設有 Google 伺服器的國家／地區</li>
+  <li>傳輸項目：第 3 條所列之資訊</li>
+  <li>傳輸時機與方式：當您傳送訊息時，透過加密網際網路連線（HTTPS）傳送</li>
+  <li>目的：接收、保存及回覆訊息</li>
+  <li>保存期限：自收到之日起一年</li>
+  <li>拒絕方式：除非您主動傳送訊息，否則不會傳送任何資料。App 其餘功能均可正常運作。</li>
+</ul>
+<p><strong>廣告（Google AdMob）</strong></p>
+<ul>
+  <li>接收對象：Google LLC（聯絡方式請見 Google 隱私權政策）</li>
+  <li>傳輸國家／地區：美國及其他設有 Google 伺服器的國家／地區</li>
+  <li>傳輸項目：第 4 條所列之廣告相關資料</li>
+  <li>傳輸時機與方式：當 App 載入並顯示廣告時，透過加密網際網路連線傳送</li>
+  <li>目的：顯示獎勵廣告、評估廣告成效及防止點擊詐欺</li>
+  <li>保存期限：依 Google 政策辦理</li>
+  <li>拒絕方式：在您開啟「曲庫」分頁（1.1.0 版本中，或開始上傳）前，本 App 不會啟動廣告功能。若要拒絕，您可以選擇不使用曲庫功能，或停止使用本 App。</li>
+</ul>
+<h2>6. 資料保存與刪除</h2>
+<ul>
+  <li><strong>裝置上的資料</strong>：我的歌曲、設定、隱藏作者名單、條款同意紀錄（僅限 1.1.0 版本）及本機收藏 ID 清單，會在您於 App 內刪除或解除安裝 App 時一併刪除。</li>
+  <li><strong>上傳至曲庫的項目</strong>：您隨時可從<strong>曲庫 → 我的上傳</strong>，或在項目詳細頁面的選單中選擇<strong>從曲庫移除</strong>，刪除自己上傳的項目。請注意，從曲庫刪除項目並不會移除其他使用者已下載至本機的副本。</li>
+  <li><strong>解除安裝 App 前請注意</strong>：由於本 App 採用匿名驗證而無使用者帳號，因此沒有「刪除帳號」按鈕。<strong>解除安裝 App 會移除您裝置上的匿名使用者 ID，但您先前上傳至曲庫的項目仍會保留於伺服器上。</strong>若您希望移除已上傳的項目，請在解除安裝 App 前先從<strong>我的上傳</strong>刪除，或透過<strong>設定 → 聯絡我們</strong>（或下方的網頁聯絡表單／電子郵件）提供項目名稱與大約的上傳日期，向我們提出刪除請求。</li>
+  <li><strong>聯絡訊息</strong>：於收到滿一年後自動從 Google 試算表與 Gmail 刪除，若您提出要求亦可提前刪除。</li>
+</ul>
+<h2>7. 您的權利</h2>
+<ul>
+  <li>您隨時可以在 App 內編輯或刪除本機歌曲，並從<strong>我的上傳</strong>刪除您上傳的項目。</li>
+  <li>您可以透過<strong>設定 → 聯絡我們</strong>或下方電子郵件，要求刪除仍留存於伺服器上的曲庫項目，或請求查閱、更正、刪除或停止處理您所傳送的訊息。</li>
+  <li>針對 Google 因廣告所處理的資訊，您可以直接向 Google 提出相關請求。</li>
+  <li>若對本政策有任何疑問，歡迎透過下方聯絡方式與我們聯繫。</li>
+</ul>
+<h2>8. 兒童隱私權</h2>
+<p>本 App 不會詢問您的年齡，也不會收集帳號註冊或實名資訊。若您未滿 14 歲，在上傳內容至曲庫或聯絡我們之前，請先取得父母或法定代理人的同意。</p>
+<h2>9. 安全性</h2>
+<p>儲存於您裝置上的資料僅存放於 iOS 為各個 App 獨立隔離的儲存空間中。所有曲庫、聯絡我們與廣告相關的網路傳輸皆採用加密連線（HTTPS/TLS）。Firebase App Check 用於確認請求來自正版 App；Firestore 安全規則要求須經匿名驗證，防止他人編輯或刪除您上傳的項目，並於伺服器端強制執行每日 4 次的上傳上限。聯絡訊息僅保存於唯獨開發者可存取的 Google 帳號中。</p>
+<h2>10. 隱私權負責人與聯絡方式</h2>
+<ul>
+  <li>隱私權負責人：이동현</li>
+  <li>電子郵件：<a href="mailto:geumbeong0628@gmail.com">geumbeong0628@gmail.com</a></li>
+</ul>
+<p>如需檢舉或諮詢個人資料侵害相關事宜，您亦可聯繫下列機構：</p>
+<ul>
+  <li>韓國網際網路振興院（KISA）個人資料侵害申報中心：privacy.kisa.or.kr / 118（韓國境內）</li>
+  <li>個人資料爭議調解委員會：www.kopico.go.kr / 1833-6972</li>
+</ul>
+<h2>11. 本政策之變更</h2>
+<p>若本政策有所變更，我們將透過 App 更新及本頁面通知您。</p>
+</main>
+</body>
+</html>
