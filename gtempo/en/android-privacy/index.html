@@ -25,7 +25,7 @@ ul { padding-left: 20px; }
 <main>
 <nav><a href="../">GTempo</a><a href="../support/">Support</a><a href="../contact/">Contact</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy Policy</a><a href="/gtempo/android-privacy/" lang="ko">한국어</a><a href="/gtempo/ja/android-privacy/" lang="ja">日本語</a><a href="/gtempo/zh-tw/android-privacy/" lang="zh-Hant">繁體中文</a><a href="/gtempo/es/android-privacy/" lang="es">Español</a></nav>
 <h1>GTempo (Android) Privacy Policy</h1>
-<p>Last updated: December 17, 2026</p>
+<p>Last updated: December 19, 2026</p>
 <p>This is an English translation of the Korean privacy policy. If the two differ, the Korean version applies.</p>
 <p>GTempo (the &quot;app&quot;) is a metronome app for practicing songs by writing down the BPM, time signature, and bar count of each section. GTempo for Android has no sign-up or login, no paid plans or in-app purchases, and no analytics tools (such as Firebase Analytics). Starting with version 1.1.0, when you use the <strong>Library</strong> feature, Google Firebase Anonymous Authentication assigns a random user ID per device, uploaded songs and practice routines along with reactions and reports are stored on the server, and rewarded ads are shown. This policy explains what the app stores on your device, what is processed for the Library, ads, and direct inquiries, what device permissions are used, how long data is kept, and how to delete it.</p>
 <h2>1. Information stored on your device</h2>
@@ -40,24 +40,26 @@ ul { padding-left: 20px; }
 <p><strong>App verification (Firebase App Check)</strong> — To confirm that Library requests come from the genuine GTempo app rather than a modified app or an automated script, the app uses Firebase App Check. On Android, the Play Integrity API in Google Play services checks whether the app is the genuine version from Google Play and whether the device is in a normal state; Firebase uses that verdict to issue a short-lived token that is attached to Library requests. No personally identifying information such as your name, contact details, or advertising ID is sent in this process, and the result is used only to prevent abuse of the Library.</p>
 <p><strong>What is stored</strong></p>
 <ul>
-  <li>Uploaded songs and practice routines (public): type (song or practice routine), title, artist (or creator for practice routines), per-section tempo structure (section name, BPM, time signature, bar count, accents, count-in, start section, cue setting), notes, search keywords, uploader's anonymous user ID, upload timestamp, platform (iOS/Android), like/favorite/report counts, and hidden status</li>
+  <li>Uploaded songs and practice routines (public): type (song or practice routine), title, artist (or creator for practice routines), per-section tempo structure (section name, BPM, time signature, bar count, accents, count-in, start section, cue setting), notes, search keywords, uploader's anonymous user ID, upload timestamp, platform (iOS/Android), like/favorite/download/report counts, and hidden status</li>
   <li>Daily upload quota record: per anonymous user ID, the date (Korea Standard Time), number of uploads that day (up to 4 per day), and the ID of the last uploaded item</li>
   <li>Like, favorite, and report records: per anonymous user ID, the timestamp; for reports, the reason (inappropriate, spam, copyright, or other) and, for copyright reports, the detail (lyrics, sheet music/tab, audio, or other)</li>
+  <li>Download records: when you save someone else's song or practice routine to My Songs, the time it was saved, per anonymous user ID (each person is counted once per item)</li>
 </ul>
 <p><strong>What is public</strong></p>
 <ul>
   <li>The contents of uploaded songs and practice routines and the uploader's anonymous user ID are visible to other Library users (unless automatically hidden after reports from 4 different users).</li>
-  <li>Daily upload quota records and individual like, favorite, and report records are not visible to other users.</li>
+  <li>Daily upload quota records and individual like, favorite, download, and report records are not visible to other users.</li>
 </ul>
 <p><strong>Purpose</strong></p>
 <ul>
-  <li>Sharing and searching songs and practice routines, enforcing the daily upload limit (4 per day), counting likes and favorites, and handling reports of inappropriate content or copyright infringement including automatic hiding at 4 reports</li>
+  <li>Sharing and searching songs and practice routines, enforcing the daily upload limit (4 per day), counting likes, favorites, and downloads, and handling reports of inappropriate content or copyright infringement including automatic hiding at 4 reports</li>
 </ul>
 <p><strong>Retention</strong></p>
 <ul>
   <li>Uploaded songs and practice routines are kept until you delete them in the app or until they are removed for violating the terms or upon a deletion request.</li>
   <li>Daily upload quota records are overwritten in place with the new date and count when you upload on a later day.</li>
   <li>Like and favorite records are kept until you remove them. Report records are kept to prevent duplicate reports and for moderation review.</li>
+  <li>Download records are kept so that the same person is not counted twice, and cannot be removed by users.</li>
 </ul>
 <h2>3. Contact Us</h2>
 <p>GTempo for Android does not include an in-app contact form. You can email us directly via <strong>Settings → Contact Us</strong> or use our web contact form (geumbeong.github.io/gtempo/en/contact/).</p>
@@ -119,6 +121,7 @@ ul { padding-left: 20px; }
 <p><strong>Update check (GitHub Pages)</strong></p>
 <ul>
   <li>From version 1.1.2, when you open the app it downloads the minimum required version from the developer's web page (GitHub Pages, GitHub Inc.).</li>
+  <li>From version 1.1.3, the app also downloads a short summary of what's new in the latest version from the same page.</li>
   <li>This request contains no information that identifies you. As with any web request, GitHub may process access records such as your IP address.</li>
   <li>Country: the United States and other countries where each company runs servers</li>
   <li>If your version is older than the minimum, only an update notice is shown and the app can't be used until you update. Your songs and settings are not deleted, and if the check fails (for example, offline) the app is not blocked.</li>
