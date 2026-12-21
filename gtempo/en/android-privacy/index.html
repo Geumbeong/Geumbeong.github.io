@@ -25,7 +25,7 @@ ul { padding-left: 20px; }
 <main>
 <nav><a href="../">GTempo</a><a href="../support/">Support</a><a href="../contact/">Contact</a><a href="../terms/">Terms</a><a href="../privacy/">Privacy Policy</a><a href="/gtempo/android-privacy/" lang="ko">한국어</a><a href="/gtempo/ja/android-privacy/" lang="ja">日本語</a><a href="/gtempo/zh-tw/android-privacy/" lang="zh-Hant">繁體中文</a><a href="/gtempo/es/android-privacy/" lang="es">Español</a></nav>
 <h1>GTempo (Android) Privacy Policy</h1>
-<p>Last updated: December 19, 2026</p>
+<p>Last updated: December 20, 2026</p>
 <p>This is an English translation of the Korean privacy policy. If the two differ, the Korean version applies.</p>
 <p>GTempo (the &quot;app&quot;) is a metronome app for practicing songs by writing down the BPM, time signature, and bar count of each section. GTempo for Android has no sign-up or login, no paid plans or in-app purchases, and no analytics tools (such as Firebase Analytics). Starting with version 1.1.0, when you use the <strong>Library</strong> feature, Google Firebase Anonymous Authentication assigns a random user ID per device, uploaded songs and practice routines along with reactions and reports are stored on the server, and rewarded ads are shown. This policy explains what the app stores on your device, what is processed for the Library, ads, and direct inquiries, what device permissions are used, how long data is kept, and how to delete it.</p>
 <h2>1. Information stored on your device</h2>
@@ -34,6 +34,7 @@ ul { padding-left: 20px; }
   <li>The following Library-related data is also stored <strong>only on this device</strong> and is not sent to our server: your list of hidden (blocked) uploaders, whether you accepted the Library Terms of Use (version 1.1.0 only), and a local list of item IDs you favorited (used to load your favorites).</li>
   <li>Voice counts (&quot;One, Two, Three, Four&quot; or &quot;하나, 둘, 셋, 넷&quot;) are synthesized on the device using Android's built-in TextToSpeech (TTS) feature. Please note that the speech engine configured on your device may be a third-party app (such as Google), and that engine's processing follows its provider's privacy policy.</li>
   <li>This information may be included in Android Auto Backup; device backups and restores follow the policies of Google and your device manufacturer.</li>
+  <li>Ad consent status: in regions where consent is required, such as the UK, your answer to the ad consent prompt (consent information created by Google's consent management tool) is stored on this device and sent to Google with ad requests.</li>
 </ul>
 <h2>2. Library (information stored on the server)</h2>
 <p>When you open the Library tab or upload a song or practice routine to the Library, Google Firebase Anonymous Authentication generates a random anonymous user ID for the device. No sign-up details such as an email address, name, phone number, or password are collected. Library data is stored in Google Firebase (Cloud Firestore, Seoul region, South Korea).</p>
@@ -68,6 +69,7 @@ ul { padding-left: 20px; }
   <li>Purpose: reviewing and answering your message, investigating problems, and handling Library item deletion requests</li>
   <li>Retention: one year from the day we receive it, or sooner if you ask</li>
   <li>Songs and app settings on your device are not included in messages.</li>
+  <li>If you tap <strong>Submit an appeal</strong> on one of your hidden items, your email app opens with the item title and item ID pre-filled in the body. The item ID contains the uploader's (your) anonymous user ID. You can edit or delete it before sending.</li>
 </ul>
 <h2>4. Ads</h2>
 <p>Right before you download from the Library, the app shows a Google AdMob <strong>rewarded ad</strong> (in version 1.1.0, also right before you upload). There are no interstitial ads after saving or editing a song, and ads never appear while the metronome is playing. If an ad fails to load, the app continues without an ad.</p>
@@ -80,6 +82,7 @@ ul { padding-left: 20px; }
 </ul>
 <p>This information is used to show ads, verify rewards, measure ad performance, and prevent click fraud. The app <strong>requests only non-personalized ads</strong> (npa=1) and <strong>removes the Android Advertising ID (AD_ID) and Privacy Sandbox permissions</strong> from the app manifest so the advertising ID is neither collected nor used.</p>
 <p>For how Google handles data, see the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</p>
+<p><strong>Ad consent (from version 1.1.4)</strong> — When you open the Library tab, Google's consent management tool (User Messaging Platform) checks your region as estimated from your IP address. In regions where consent is required, such as the UK, the European Economic Area (EEA), and Switzerland, an ad consent prompt appears, and the ad feature is not turned on until you respond to it. If consent information cannot be obtained, you download without an ad. If you do not consent, only ads with limited use of personal data (limited ads) may be requested under Google's policies; if no ad is returned, you download without an ad. You can change or withdraw your consent at any time in <strong>Settings → Privacy choices</strong> (shown only in regions where consent is required). On devices that have opened the Library before, the consent management tool also re-checks the consent status with Google when the app starts (the ad SDK is not started at that point; ads are loaded only after you open the Library tab). In other regions, no prompt appears and the app works as before.</p>
 <h2>5. Permissions used by the app</h2>
 <ul>
   <li><strong>Internet access (INTERNET)</strong>: Used for the Library (browsing, uploading, downloading, and reporting songs/routines) and displaying rewarded ads.</li>
@@ -116,7 +119,7 @@ ul { padding-left: 20px; }
   <li>When and how: sent over an encrypted internet connection (HTTPS/TLS) when the app loads and shows ads</li>
   <li>Purpose: showing rewarded ads, measuring ad performance, and preventing click fraud</li>
   <li>Retention: according to Google's policies</li>
-  <li>How to refuse: the app does not turn on the ad feature until you open the Library tab (in version 1.1.0, or start uploading). To refuse, you can avoid using the Library or stop using the app.</li>
+  <li>How to refuse: the app does not turn on the ad feature until you open the Library tab (in version 1.1.0, or start uploading). From version 1.1.4, on devices that have opened the Library before, only Google's consent management tool runs when the app starts, to check the consent status (section 4). To refuse, you can avoid using the Library or stop using the app.</li>
 </ul>
 <p><strong>Update check (GitHub Pages)</strong></p>
 <ul>
@@ -154,7 +157,25 @@ ul { padding-left: 20px; }
   <li>Korea Internet &amp; Security Agency (KISA) Privacy Report Center: privacy.kisa.or.kr / 118 (in Korea)</li>
   <li>Personal Information Dispute Mediation Committee: www.kopico.go.kr / 1833-6972</li>
 </ul>
-<h2>12. Changes to this policy</h2>
+<h2>12. Additional information for users in the UK (UK GDPR)</h2>
+<p>For users in the United Kingdom, personal data is processed under UK data protection law (the UK GDPR and the Data Protection Act 2018). This section applies in addition to the rest of this policy.</p>
+<p><strong>Controller</strong> — 이동현 (an individual developer based in the Republic of Korea). Contact: <a href="mailto:geumbeong0628@gmail.com">geumbeong0628@gmail.com</a> or <strong>Settings → Contact Us</strong> in the app.</p>
+<p><strong>Lawful bases</strong></p>
+<ul>
+  <li>Library (anonymous sign-in, uploading, downloading, likes, favorites): performance of a contract to provide the service you request (UK GDPR Article 6(1)(b))</li>
+  <li>Abuse prevention and safety (app verification, daily upload limit, blocked-word checks, handling reports and hidden items, and the related records): our legitimate interests in protecting the service and other users (Article 6(1)(f)), and legal obligations under the UK Online Safety Act 2023 (Article 6(1)(c))</li>
+  <li>Contact: our legitimate interests in answering your message (Article 6(1)(f)). The web contact form also asks for your consent before sending.</li>
+  <li>Ads: your consent to storing or accessing information on your device and to processing for ads (Article 6(1)(a) and the Privacy and Electronic Communications Regulations, PECR)</li>
+  <li>Update checks: our legitimate interests in keeping the app working properly (Article 6(1)(f))</li>
+</ul>
+<p><strong>Ad consent and withdrawal</strong> — In the UK, an ad consent prompt appears the first time you open the Library. You can use the Library in exactly the same way without consenting; in that case only ads with limited use of personal data may be requested. You can change or withdraw your consent at any time in <strong>Settings → Privacy choices</strong>; after you withdraw, your new choice applies to later ad requests, and ads may be requested only in that limited way. In every case, the app requests only non-personalized ads. Withdrawal does not affect the lawfulness of processing before it.</p>
+<p><strong>Your rights</strong> — You can ask for access, rectification, erasure, restriction of processing, objection (to processing based on legitimate interests), data portability, and withdrawal of consent. Because the app does not collect your name or email, please tell us the item title and roughly when you uploaded it so we can find your data. We respond within one month of receiving your request; if we need to extend this as the law allows, we will tell you and explain why.</p>
+<p><strong>International transfers</strong> — The developer is based in the Republic of Korea, and Library data is stored in the Google Cloud Firestore region in Seoul, Republic of Korea. The UK has adequacy regulations for the Republic of Korea (the Data Protection (Adequacy) (Republic of Korea) Regulations 2022). Information sent to the United States and other countries for anonymous sign-in, ads, and contact handling is protected by Google LLC's certification under the UK-US data bridge (the UK Extension to the EU-U.S. Data Privacy Framework) and by the standard contractual clauses in Google's data processing terms.</p>
+<p><strong>Retention</strong> — The same periods described in sections 2 (Library), 3 (Contact Us), and 7 (Retention and deletion) above.</p>
+<p><strong>Automatic hiding and human review</strong> — An item reported by 4 different users is hidden automatically, but the developer reviews it personally within 24 hours and either restores or removes it. If you disagree with hiding or removal, you can appeal as described in section 4 of the Library Terms of Use. We do not make automated decisions that have legal or similarly significant effects on you.</p>
+<p><strong>Children</strong> — In the UK, children under 13 cannot give ad consent themselves. If you are under 13, please choose not to consent in the ad consent prompt or decide together with a parent or guardian. All features work without consent.</p>
+<p><strong>Complaints</strong> — If you have a concern about how your data is handled, please contact us first using the details above. You also have the right to complain to the UK Information Commissioner's Office (ICO): <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a> / 0303 123 1113.</p>
+<h2>13. Changes to this policy</h2>
 <p>If this policy changes, we will let you know through an app update and this page.</p>
 </main>
 </body>
